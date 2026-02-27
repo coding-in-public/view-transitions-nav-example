@@ -1,0 +1,27 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
+import Nav from "./Nav.astro";
+
+type Props = {
+  title?: string;
+};
+
+const { title = "Astro View Transition" } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <ClientRouter />
+    <title>{title}</title>
+  </head>
+  <body class="grid place-items-center p-8 min-h-screen">
+    <Nav />
+    <slot />
+  </body>
+</html>

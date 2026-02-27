@@ -1,0 +1,42 @@
+---
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { label: "home", href: "/" },
+  { label: "about", href: "/about" },
+  { label: "contact", href: "/contact" },
+  { label: "blog", href: "/blog" },
+];
+---
+
+<nav>
+  <ul class="flex gap-12 flex-wrap relative">
+    {
+      navItems.map((link) => {
+        const isActive =
+          link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+        return (
+          <a
+            href={link.href}
+            aria-current={isActive ? "page" : undefined}
+            class:list={[
+              "text-2xl uppercase tracking-wide transition-colors relative px-2 py-0.5",
+              isActive
+                ? "text-slate-50 hover:text-slate-200"
+                : "text-slate-900",
+            ]}
+          >
+            {isActive && (
+              <span
+                transition:name="active-span"
+                class="absolute inset-0 -mx-4.5 -my-1.5 bg-slate-600/50 rounded-full"
+                aria-hidden="true"
+              />
+            )}{" "}
+            <span class="relative">{link.label}</span>
+          </a>
+        );
+      })
+    }
+  </ul>
+</nav>
